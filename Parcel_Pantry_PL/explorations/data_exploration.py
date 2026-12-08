@@ -18,13 +18,13 @@
 
 # COMMAND ----------
 
-order1 = spark.read.json("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/orders/orders_2025_01.json")
+orders = spark.read.json("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/orders/orders_2025_01.json")
 
-order1.printSchema()
+orders.printSchema()
 
 # COMMAND ----------
 
-order1.limit(10).display()
+orders.limit(10).display()
 
 # COMMAND ----------
 
@@ -33,13 +33,13 @@ order1.limit(10).display()
 
 # COMMAND ----------
 
-cust = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_customers.csv", header=True, inferSchema=True)
+customers = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_customers.csv", header=True, inferSchema=True)
 
-cust.printSchema()
+customers.printSchema()
 
 # COMMAND ----------
 
-cust.limit(10).display()
+customers.limit(10).display()
 
 # COMMAND ----------
 
@@ -48,13 +48,13 @@ cust.limit(10).display()
 
 # COMMAND ----------
 
-agents = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_delivery_agents.csv", header=True, inferSchema=True)
+delivery_agents = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_delivery_agents.csv", header=True, inferSchema=True)
 
-agents.printSchema()
+delivery_agents.printSchema()
 
 # COMMAND ----------
 
-agents.limit(10).display()
+delivery_agents.limit(10).display()
 
 # COMMAND ----------
 
@@ -63,13 +63,13 @@ agents.limit(10).display()
 
 # COMMAND ----------
 
-loc = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_locations.csv", header=True, inferSchema=True)
+locations = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_locations.csv", header=True, inferSchema=True)
 
-loc.printSchema()
+locations.printSchema()
 
 # COMMAND ----------
 
-loc.limit(10).display()
+locations.limit(10).display()
 
 # COMMAND ----------
 
@@ -78,13 +78,13 @@ loc.limit(10).display()
 
 # COMMAND ----------
 
-items = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_menu_items.csv", header=True, inferSchema=True)
+menu_items = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_menu_items.csv", header=True, inferSchema=True)
 
 items.printSchema()
 
 # COMMAND ----------
 
-items.limit(10).display()
+menu_items.limit(10).display()
 
 # COMMAND ----------
 
@@ -93,10 +93,10 @@ items.limit(10).display()
 
 # COMMAND ----------
 
-restro = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_restaurants.csv", header=True, inferSchema=True)
+restaurants = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_restaurants.csv", header=True, inferSchema=True)
 
-restro.printSchema()
+restaurants.printSchema()
 
 # COMMAND ----------
 
-restro.limit(10).display()
+restaurants.limit(10).display()
