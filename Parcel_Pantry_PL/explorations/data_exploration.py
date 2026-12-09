@@ -152,3 +152,13 @@ restaurants.printSchema()
 # COMMAND ----------
 
 restaurants.limit(10).display()
+
+# COMMAND ----------
+
+restaurants.groupBy(F.trim("restaurant_id")).count().filter("count > 1").display()
+
+# COMMAND ----------
+
+restaurants.filter("delivery_fee IS NULL OR delivery_fee < 0") \
+    .select("restaurant_id", "delivery_fee") \
+    .display()
