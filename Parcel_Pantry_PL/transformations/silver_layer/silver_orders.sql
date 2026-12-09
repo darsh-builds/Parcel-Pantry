@@ -2,7 +2,7 @@ CREATE OR REFRESH STREAMING TABLE cleaned_orders
 COMMENT 'Cleans orders from bronze_orders: trims IDs, standardizes payment methods and statuses, parses timestamps, and excludes rows with missing or blank order IDs.'
 AS
 SELECT
-    NULLIF(TRIM(agent_id), '') AS agent_id,
+    NULLIF(TRIM(agent_id), '') AS delivery_agent_id,
     NULLIF(TRIM(customer_id), '') AS customer_id,
     NULLIF(TRIM(delivery_location_id), '') AS delivery_location_id,
     items_ordered,

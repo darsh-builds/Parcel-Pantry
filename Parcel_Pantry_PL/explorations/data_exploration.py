@@ -94,6 +94,10 @@ delivery_agents.limit(10).display()
 
 # COMMAND ----------
 
+delivery_agents.groupBy(F.trim("agent_id")).count().filter("count > 1").display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 4. LOCATIONS
 
