@@ -73,6 +73,12 @@ customers.limit(10).display()
 
 # COMMAND ----------
 
+from pyspark.sql import functions as F
+
+customers.groupBy(F.trim("customer_id")).count().filter("count > 1").display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 3. DELIVERY AGENTS
 

@@ -4,7 +4,7 @@ AS
 SELECT
     o.order_id,
     NULLIF(TRIM(e.item.item_id), '') AS item_id,
-    e.item.item_name AS item_name,
+    TRIM(e.item.item_name) AS item_name,
     e.item.price AS unit_price,
     e.item.quantity
 FROM silver_orders o
