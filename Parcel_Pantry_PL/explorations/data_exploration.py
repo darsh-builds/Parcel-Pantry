@@ -18,13 +18,43 @@
 
 # COMMAND ----------
 
-orders = spark.read.json("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/orders/orders_2025_01.json")
+orders = spark.read.json("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/orders/")
 
 orders.printSchema()
 
 # COMMAND ----------
 
+orders.count()
+
+# COMMAND ----------
+
 orders.limit(10).display()
+
+# COMMAND ----------
+
+orders.filter("""
+    NULLIF(TRIM(order_id), '') IS NULL
+    OR
+    NULLIF(TRIM(customer_id), '') IS NULL
+    OR
+    NULLIF(TRIM(delivery_location_id), '') IS NULL
+    OR
+    NULLIF(TRIM(restaurant_id), '') IS NULL
+    OR
+    NULLIF(TRIM(agent_id), '') IS NULL
+    OR
+    NULLIF(TRIM(payment_method), '') IS NULL
+    OR
+    NULLIF(TRIM(order_status), '') IS NULL
+""").display()
+
+# COMMAND ----------
+
+orders.select("payment_method").distinct().display()
+
+# COMMAND ----------
+
+orders.select("order_status").distinct().display()
 
 # COMMAND ----------
 
@@ -80,7 +110,7 @@ locations.limit(10).display()
 
 menu_items = spark.read.csv("/Volumes/projects/parcel_pantry_schema/parcel_pantry_volume/dimensions/dim_menu_items.csv", header=True, inferSchema=True)
 
-items.printSchema()
+menu_items.printSchema()
 
 # COMMAND ----------
 
