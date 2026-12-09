@@ -113,6 +113,10 @@ locations.limit(10).display()
 
 # COMMAND ----------
 
+locations.groupBy(F.trim("location_id")).count().filter("count > 1").display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 5. MENU ITEMS
 
