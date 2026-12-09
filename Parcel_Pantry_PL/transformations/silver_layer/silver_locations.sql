@@ -1,5 +1,5 @@
 CREATE OR REFRESH MATERIALIZED VIEW silver_locations
-COMMENT ""
+COMMENT 'Cleaned location lookup with trimmed IDs and address fields, excluding rows with missing or blank location IDs.'
 AS
 SELECT
     TRIM(location_id) AS location_id,

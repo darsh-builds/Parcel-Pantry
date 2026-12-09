@@ -132,6 +132,14 @@ menu_items.limit(10).display()
 
 # COMMAND ----------
 
+menu_items.groupBy(F.trim("item_id")).count().filter("count > 1").display()
+
+# COMMAND ----------
+
+menu_items.select("category").distinct().display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 6. RESTAURANTS
 
