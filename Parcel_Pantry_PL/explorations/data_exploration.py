@@ -58,6 +58,17 @@ orders.select("order_status").distinct().display()
 
 # COMMAND ----------
 
+silver_orders = spark.read.table("projects.parcel_pantry_schema.silver_orders")
+
+silver_orders.limit(10).display()
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT * FROM projects.parcel_pantry_schema.silver_order_items LIMIT 10;
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 2. CUSTOMERS
 

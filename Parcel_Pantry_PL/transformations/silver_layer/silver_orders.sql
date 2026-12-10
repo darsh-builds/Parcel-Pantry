@@ -1,4 +1,4 @@
-CREATE OR REFRESH STREAMING TABLE cleaned_orders
+CREATE OR REFRESH STREAMING TABLE silver_orders
 COMMENT 'Cleans orders from bronze_orders: trims IDs, standardizes payment methods and statuses, parses timestamps, and excludes rows with missing or blank order IDs.'
 AS
 SELECT
