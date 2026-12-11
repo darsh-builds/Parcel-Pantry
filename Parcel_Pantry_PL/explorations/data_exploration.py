@@ -90,6 +90,12 @@ customers.groupBy(F.trim("customer_id")).count().filter("count > 1").display()
 
 # COMMAND ----------
 
+silver_customers = spark.read.table("projects.parcel_pantry_schema.silver_customers")
+
+silver_customers.limit(10).display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 3. DELIVERY AGENTS
 
