@@ -96,6 +96,12 @@ silver_customers.limit(10).display()
 
 # COMMAND ----------
 
+from pyspark.sql import functions as F
+
+silver_customers.select(F.expr("EXTRACT(MONTH FROM customer_signup_date)").alias("month"), F.expr("EXTRACT(YEAR FROM customer_signup_date)").alias("year")).groupBy("year", "month").count().orderBy("year", "month").display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 3. DELIVERY AGENTS
 

@@ -16,9 +16,10 @@ SELECT
     COUNT(*) AS total_orders,
     CAST(
         100.0 *
-        COUNT(1) FILTER (WHERE o.order_status = 'cancelled') /
-        NULLIF(COUNT(*), 0)
-        AS DECIMAL(10, 2)
+        TRY_DIVIDE(
+            COUNT(1) FILTER (WHERE o.order_status = 'cancelled'),
+            COUNT(*)
+        ) AS DECIMAL(10, 2)
     ) AS cancellation_rate,
 
     -- tips
@@ -67,8 +68,7 @@ SELECT
     COUNT(*) AS total_orders,
     CAST(
         100.0 *
-        COUNT(*) /
-        NULLIF(SUM(COUNT(*)) OVER(), 0)
+        TRY_DIVIDE(COUNT(*), SUM(COUNT(*)) OVER())
         AS DECIMAL(10, 2)
     ) AS pct_of_total_orders,
 
@@ -106,8 +106,7 @@ SELECT
     COUNT(*) AS total_orders,
     CAST(
         100.0 *
-        COUNT(*) /
-        NULLIF(SUM(COUNT(*)) OVER(), 0)
+        TRY_DIVIDE(COUNT(*), SUM(COUNT(*)) OVER())
         AS DECIMAL(10, 2)
     ) AS pct_of_total_orders,
 
@@ -142,8 +141,7 @@ SELECT
     COUNT(*) AS total_orders,
     CAST(
         100.0 *
-        COUNT(*) /
-        NULLIF(SUM(COUNT(*)) OVER(), 0)
+        TRY_DIVIDE(COUNT(*), SUM(COUNT(*)) OVER())
         AS DECIMAL(10, 2)
     ) AS pct_of_total_orders,
 
@@ -185,27 +183,26 @@ SELECT
     COUNT(*) AS total_orders,
     CAST(
         100.0 *
-        COUNT(*) /
-        NULLIF(SUM(COUNT(*)) OVER(), 0)
+        TRY_DIVIDE(COUNT(*), SUM(COUNT(*)) OVER())
         AS DECIMAL(10, 2)
     ) AS pct_of_total_orders,
     CAST(
         100.0 *
-        COUNT(*) /
-        NULLIF(
+        TRY_DIVIDE(
+            COUNT(*),
             SUM(COUNT(*)) OVER(
                 PARTITION BY payment_method
-            ), 0)
-        AS DECIMAL(10, 2)
+            )
+        ) AS DECIMAL(10, 2)
     ) AS pct_within_payment_method,
     CAST(
         100.0 *
-        COUNT(*) /
-        NULLIF(
+        TRY_DIVIDE(
+            COUNT(*),
             SUM(COUNT(*)) OVER(
                 PARTITION BY order_status
-            ), 0)
-        AS DECIMAL(10, 2)
+            )
+        ) AS DECIMAL(10, 2)
     ) AS pct_within_order_status,
 
     -- tips
