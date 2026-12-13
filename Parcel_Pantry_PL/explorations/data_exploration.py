@@ -98,7 +98,14 @@ silver_customers.limit(10).display()
 
 from pyspark.sql import functions as F
 
-silver_customers.select(F.expr("EXTRACT(MONTH FROM customer_signup_date)").alias("month"), F.expr("EXTRACT(YEAR FROM customer_signup_date)").alias("year")).groupBy("year", "month").count().orderBy("year", "month").display()
+silver_customers.groupBy(
+    F.year("customer_signup_date").alias("year"),
+    F.month("customer_signup_date").alias("month"),
+).count().orderBy("year", "month").display()
+
+# COMMAND ----------
+
+silver_customers.count()
 
 # COMMAND ----------
 
