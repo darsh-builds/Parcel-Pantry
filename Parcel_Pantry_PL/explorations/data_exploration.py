@@ -128,6 +128,12 @@ delivery_agents.groupBy(F.trim("agent_id")).count().filter("count > 1").display(
 
 # COMMAND ----------
 
+silver_agents = spark.read.table("projects.parcel_pantry_schema.silver_delivery_agents")
+
+silver_agents.limit(10).display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 4. LOCATIONS
 

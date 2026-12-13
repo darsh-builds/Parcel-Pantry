@@ -24,7 +24,7 @@ customer_monetary AS (
 
 SELECT
     -- customer activity
-    COUNT(*) AS monthly_signup_count,
+    COUNT(*) AS total_registered_customers,
     COUNT(*) FILTER (WHERE total_orders > 0) AS customers_with_orders,
     COUNT(*) FILTER (WHERE total_orders = 0) AS customers_without_orders,
     COUNT(*) FILTER (WHERE total_orders > 1) AS repeat_customers,
