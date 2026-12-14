@@ -153,6 +153,12 @@ locations.groupBy(F.trim("location_id")).count().filter("count > 1").display()
 
 # COMMAND ----------
 
+silver_locations = spark.read.table("projects.parcel_pantry_schema.silver_locations")
+
+silver_locations.limit(10).display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 5. MENU ITEMS
 

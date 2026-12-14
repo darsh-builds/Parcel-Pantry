@@ -227,3 +227,62 @@ FROM silver_orders
 GROUP BY
     payment_method,
     order_status;
+
+
+-- gold_orders_by_location
+CREATE OR REFRESH MATERIALIZED VIEW gold_orders_by_location
+COMMENT 'Order counts, share of all orders, and delivery and cancellation rates by delivery location, including known locations with no orders.'
+AS
+WITH orders_count AS (
+    SELECT
+        COUNT(DISTINCT order_id) AS total_orders_placed
+    FROM silver_orders
+),
+
+location_agg AS (
+    SELECT
+        delivery_location_id,
+        COUNT(DISTINCT order_id) AS total_orders,
+        COUNT(DISTINCT order_id)
+            FILTER (WHERE order_status = 'delivered')
+            AS total_delivered_orders,
+        COUNT(DISTINCT order_id)
+            FILTER (WHERE order_status = 'cancelled')
+            AS total_cancelled_orders
+    FROM silver_orders
+    GROUP BY delivery_location_id
+)
+
+SELECT
+    l.location_id,
+    l.area,
+    l.city,
+    l.state,
+    COALESCE(a.total_orders, 0) AS total_orders,
+    CAST(
+        100.0 *
+        TRY_DIVIDE(
+            COALESCE(a.total_orders, 0),
+            oc.total_orders_placed
+        ) AS DECIMAL(5, 2)
+    ) AS order_share_pct,
+    COALESCE(a.total_delivered_orders, 0) AS total_delivered_orders,
+    CAST(
+        100.0 *
+        TRY_DIVIDE(
+            COALESCE(a.total_delivered_orders, 0),
+            COALESCE(a.total_orders, 0)
+        ) AS DECIMAL(5, 2)
+    ) AS delivery_rate_pct,
+    COALESCE(a.total_cancelled_orders, 0) AS total_cancelled_orders,
+    CAST(
+        100.0 *
+        TRY_DIVIDE(
+            COALESCE(a.total_cancelled_orders, 0),
+            COALESCE(a.total_orders, 0)
+        ) AS DECIMAL(5, 2)
+    ) AS cancellation_rate_pct
+FROM silver_locations l
+LEFT JOIN location_agg a
+    ON a.delivery_location_id = l.location_id
+CROSS JOIN orders_count oc;
