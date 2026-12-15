@@ -182,6 +182,20 @@ menu_items.select("category").distinct().display()
 
 # COMMAND ----------
 
+silver_items = spark.read.table("projects.parcel_pantry_schema.silver_menu_items")
+
+silver_items.limit(10).display()
+
+# COMMAND ----------
+
+silver_items.filter("menu_item_name = 'Crisp corn'").count()
+
+# COMMAND ----------
+
+silver_items.filter("menu_item_id = 'SYN-ITM-01-04'").count()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 6. RESTAURANTS
 
@@ -204,3 +218,9 @@ restaurants.groupBy(F.trim("restaurant_id")).count().filter("count > 1").display
 restaurants.filter("delivery_fee IS NULL OR delivery_fee < 0") \
     .select("restaurant_id", "delivery_fee") \
     .display()
+
+# COMMAND ----------
+
+silver_restaurants = spark.read.table("projects.parcel_pantry_schema.silver_restaurants")
+
+silver_restaurants.limit(10).display()

@@ -1,3 +1,4 @@
+-- gold_customers_summary
 CREATE OR REFRESH MATERIALIZED VIEW gold_customers_summary
 COMMENT 'Single-row summary of registered customer activity, repeat ordering, order frequency, delivered order value, and tips.'
 AS
@@ -10,7 +11,6 @@ WITH order_metrics AS (
     FROM silver_orders
     GROUP BY customer_id
 ),
-
 customer_monetary AS (
     SELECT
         customer_id,
@@ -74,10 +74,10 @@ cummulative_monthly_signups AS (
         LAG(monthly_signup_count, 1) OVER (
             ORDER BY signup_year, signup_month
         ) AS previous_month_registered_customers,
-        monthly_signup_count -
-        LAG(monthly_signup_count, 1) OVER (
-            ORDER BY signup_year, signup_month
-        ) AS signup_count_change
+        monthly_signup_count - LAG(
+            monthly_signup_count, 1) OVER (
+                ORDER BY signup_year, signup_month
+            ) AS signup_count_change
     FROM monthly_signups
 )
 
@@ -93,7 +93,7 @@ SELECT
     ) AS cumulative_signup_share_pct,
     CAST(
         100.0 *
-        TRY_DIVIDE(signup_count_change, previous_month_registered_customers) AS DECIMAL(5, 2)
+        TRY_DIVIDE(signup_count_change, previous_month_registered_customers) AS DECIMAL(10, 2)
     ) AS monthly_growth_rate
 FROM cummulative_monthly_signups;
 
