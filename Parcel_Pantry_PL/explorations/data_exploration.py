@@ -69,6 +69,42 @@ silver_orders.limit(10).display()
 
 # COMMAND ----------
 
+gold_orders = spark.read.table("projects.parcel_pantry_schema.gold_orders")
+
+gold_orders.display()
+
+# COMMAND ----------
+
+gold_orders_by_payment_method = spark.read.table("projects.parcel_pantry_schema.gold_orders_by_payment_method")
+
+gold_orders_by_payment_method.display()
+
+# COMMAND ----------
+
+gold_orders_by_order_status = spark.read.table("projects.parcel_pantry_schema.gold_orders_by_order_status")
+
+gold_orders_by_order_status.display()
+
+# COMMAND ----------
+
+gold_monthly_orders = spark.read.table("projects.parcel_pantry_schema.gold_monthly_orders")
+
+gold_monthly_orders.display()
+
+# COMMAND ----------
+
+gold_orders_by_payment_method_and_status = spark.read.table("projects.parcel_pantry_schema.gold_orders_by_payment_method_and_status")
+
+gold_orders_by_payment_method_and_status.display()
+
+# COMMAND ----------
+
+gold_orders_by_location = spark.read.table("projects.parcel_pantry_schema.gold_orders_by_location")
+
+gold_orders_by_location.limit(10).display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 2. CUSTOMERS
 
@@ -109,6 +145,24 @@ silver_customers.count()
 
 # COMMAND ----------
 
+gold_customers_summary = spark.read.table("projects.parcel_pantry_schema.gold_customers_summary")
+
+gold_customers_summary.display()
+
+# COMMAND ----------
+
+gold_monthly_customers = spark.read.table("projects.parcel_pantry_schema.gold_monthly_customers")
+
+gold_monthly_customers.display()
+
+# COMMAND ----------
+
+gold_customers_by_location = spark.read.table("projects.parcel_pantry_schema.gold_customers_by_location")
+
+gold_customers_by_location.limit(10).display()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ### 3. DELIVERY AGENTS
 
@@ -131,6 +185,12 @@ delivery_agents.groupBy(F.trim("agent_id")).count().filter("count > 1").display(
 silver_agents = spark.read.table("projects.parcel_pantry_schema.silver_delivery_agents")
 
 silver_agents.limit(10).display()
+
+# COMMAND ----------
+
+gold_delivery_agents = spark.read.table("projects.parcel_pantry_schema.gold_delivery_agents")
+
+gold_delivery_agents.display()
 
 # COMMAND ----------
 
@@ -224,3 +284,9 @@ restaurants.filter("delivery_fee IS NULL OR delivery_fee < 0") \
 silver_restaurants = spark.read.table("projects.parcel_pantry_schema.silver_restaurants")
 
 silver_restaurants.limit(10).display()
+
+# COMMAND ----------
+
+gold_restaurant_performance = spark.read.table("projects.parcel_pantry_schema.gold_restaurant_performance")
+
+gold_restaurant_performance.limit(10).display()
