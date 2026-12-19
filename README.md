@@ -14,7 +14,7 @@ The Orders & Sales page shows total orders, placed and delivered order value, an
 - **Silver:** Cleans the records and separates orders from their line items.
 - **Gold:** Builds reporting views for the dashboard’s three pages: Orders & Sales, Customers & Delivery Areas, and Restaurants & Delivery Agents.
 
-### Incremental pipeline test
+## Incremental pipeline test
 
 With 12 monthly files loaded, the dashboard showed **5,963 orders**. I added a 13th file containing **640 January 2026 orders** and ran a normal pipeline update, without a full refresh. The dashboard total rose to **6,603**, January 2026 appeared in the monthly chart, and the previous months stayed unchanged.
 
@@ -28,7 +28,7 @@ With 12 monthly files loaded, the dashboard showed **5,963 orders**. I added a 1
 
 Running the pipeline again without adding a new file kept the total at **6,603**.
 
-### Workflow orchestration
+## Workflow orchestration
 
 A Lakeflow Job refreshes the pipeline first, then refreshes the published dashboard. The manual test run completed successfully for both tasks.
 
