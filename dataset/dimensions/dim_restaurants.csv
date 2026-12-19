@@ -1,0 +1,21 @@
+restaurant_id,name,cuisines,location_id,rating,delivery_fee
+SYN-RST-01,Talav Bazaar Farsan & Thali,Gujarati,SYN-LOC-01,3.6,49
+SYN-RST-02,Kapad Pol Misal & Bhakri,Maharashtrian,SYN-LOC-02,3.7,29
+SYN-RST-03,Railway Society Tandoor Kitchen,North Indian,SYN-LOC-03,4.0,35
+SYN-RST-04,Gokul Falia Dum Biryani Counter,Biryani & Rolls,SYN-LOC-04,3.1,35
+SYN-RST-05,Talav Bazaar Wok & Momos,Indo-Chinese,SYN-LOC-01,4.4,49
+SYN-RST-06,Kapad Pol Farsan & Thali,Gujarati,SYN-LOC-02,3.9,25
+SYN-RST-07,Railway Society Tiffin Room,South Indian,SYN-LOC-03,4.5,19
+SYN-RST-08,Bunkar Colony Tandoor Kitchen,North Indian,SYN-LOC-08,4.2,35
+SYN-RST-09,Baoli Mohalla Farsan & Thali,Gujarati,SYN-LOC-05,4.3,29
+SYN-RST-10,Purani Mandi Wok & Momos,Indo-Chinese,SYN-LOC-06,4.4,25
+SYN-RST-11,Nahar Chowk Tandoor Kitchen,North Indian,SYN-LOC-07,4.2,19
+SYN-RST-12,Bunkar Colony Dum Biryani Counter,Biryani & Rolls,SYN-LOC-08,2.9,25
+SYN-RST-13,Baoli Mohalla Misal & Bhakri,Maharashtrian,SYN-LOC-05,4.3,25
+SYN-RST-14,Adike Pete Tiffin Room,South Indian,SYN-LOC-10,4.1,25
+SYN-RST-15,Reshme Colony Tiffin Room,South Indian,SYN-LOC-11,4.2,19
+SYN-RST-16,Thota Cross Dum Biryani Counter,Biryani & Rolls,SYN-LOC-12,4.4,0
+SYN-RST-17,Kere Layout Wok & Momos,Indo-Chinese,SYN-LOC-09,4.2,19
+SYN-RST-18,Adike Pete Tiffin Room Annexe,South Indian,SYN-LOC-10,3.6,19
+SYN-RST-19,Reshme Colony Tandoor Kitchen,North Indian,SYN-LOC-11,3.8,0
+SYN-RST-20,Thota Cross Misal & Bhakri,Maharashtrian,SYN-LOC-12,4.4,35

@@ -1,0 +1,141 @@
+item_id,restaurant_id,item_name,price,category
+SYN-ITM-01-01,SYN-RST-01,Gujarati thali,234.0,Main
+SYN-ITM-01-02,SYN-RST-01,Dal dhokli,164.0,Main
+SYN-ITM-01-03,SYN-RST-01,Sev tameta with rotli,184.0,Main
+SYN-ITM-01-04,SYN-RST-01,Khaman dhokla,74.0,Side
+SYN-ITM-01-05,SYN-RST-01,Masala chaas,40.0,Drink
+SYN-ITM-01-06,SYN-RST-01,Shrikhand,94.0,Dessert
+SYN-ITM-01-07,SYN-RST-01,Methi thepla,35.0,Side
+SYN-ITM-02-01,SYN-RST-02,Misal pav,139.0,Main
+SYN-ITM-02-02,SYN-RST-02,Pithla bhakri plate,169.0,Main
+SYN-ITM-02-03,SYN-RST-02,Bharli vangi thali,229.0,Main
+SYN-ITM-02-04,SYN-RST-02,Kothimbir vadi,79.0,Side
+SYN-ITM-02-05,SYN-RST-02,Kokum sherbet,59.0,Drink
+SYN-ITM-02-06,SYN-RST-02,Puran poli,95.0,Dessert
+SYN-ITM-02-07,SYN-RST-02,Batata vada,39.0,Side
+SYN-ITM-03-01,SYN-RST-03,Chole bhature,174.0,Main
+SYN-ITM-03-02,SYN-RST-03,Paneer tikka with naan,284.0,Main
+SYN-ITM-03-03,SYN-RST-03,Rajma chawal,194.0,Main
+SYN-ITM-03-04,SYN-RST-03,Hara bhara kebab,124.0,Side
+SYN-ITM-03-05,SYN-RST-03,Sweet lassi,84.0,Drink
+SYN-ITM-03-06,SYN-RST-03,Gulab jamun,74.0,Dessert
+SYN-ITM-03-07,SYN-RST-03,Tandoori roti,35.0,Side
+SYN-ITM-04-01,SYN-RST-04,Chicken dum biryani,289.0,Main
+SYN-ITM-04-02,SYN-RST-04,Vegetable dum biryani,209.0,Main
+SYN-ITM-04-03,SYN-RST-04,Chicken tikka roll,189.0,Main
+SYN-ITM-04-04,SYN-RST-04,Paneer seekh kebab,159.0,Side
+SYN-ITM-04-05,SYN-RST-04,Nimbu soda,69.0,Drink
+SYN-ITM-04-06,SYN-RST-04,Phirni,99.0,Dessert
+SYN-ITM-04-07,SYN-RST-04,Boondi raita,39.0,Side
+SYN-ITM-05-01,SYN-RST-05,Vegetable hakka noodles,169.0,Main
+SYN-ITM-05-02,SYN-RST-05,Schezwan fried rice,179.0,Main
+SYN-ITM-05-03,SYN-RST-05,Gobi Manchurian bowl,199.0,Main
+SYN-ITM-05-04,SYN-RST-05,Steamed vegetable momos,99.0,Side
+SYN-ITM-05-05,SYN-RST-05,Ginger lime cooler,59.0,Drink
+SYN-ITM-05-06,SYN-RST-05,Honey noodles,79.0,Dessert
+SYN-ITM-05-07,SYN-RST-05,Papad,29.0,Side
+SYN-ITM-06-01,SYN-RST-06,Gujarati thali,234.0,Main
+SYN-ITM-06-02,SYN-RST-06,Dal dhokli,164.0,Main
+SYN-ITM-06-03,SYN-RST-06,Sev tameta with rotli,184.0,Main
+SYN-ITM-06-04,SYN-RST-06,Khaman dhokla,74.0,Side
+SYN-ITM-06-05,SYN-RST-06,Masala chaas,40.0,Drink
+SYN-ITM-06-06,SYN-RST-06,Shrikhand,94.0,Dessert
+SYN-ITM-06-07,SYN-RST-06,Methi thepla,35.0,Side
+SYN-ITM-07-01,SYN-RST-07,Masala dosa,139.0,Main
+SYN-ITM-07-02,SYN-RST-07,Mini tiffin,189.0,Main
+SYN-ITM-07-03,SYN-RST-07,Bisibele bath,159.0,Main
+SYN-ITM-07-04,SYN-RST-07,Medu vada,69.0,Side
+SYN-ITM-07-05,SYN-RST-07,Filter coffee,59.0,Drink
+SYN-ITM-07-06,SYN-RST-07,Kesari bath,79.0,Dessert
+SYN-ITM-07-07,SYN-RST-07,Idli,35.0,Side
+SYN-ITM-08-01,SYN-RST-08,Chole bhature,174.0,Main
+SYN-ITM-08-02,SYN-RST-08,Paneer tikka with naan,284.0,Main
+SYN-ITM-08-03,SYN-RST-08,Rajma chawal,194.0,Main
+SYN-ITM-08-04,SYN-RST-08,Hara bhara kebab,124.0,Side
+SYN-ITM-08-05,SYN-RST-08,Sweet lassi,84.0,Drink
+SYN-ITM-08-06,SYN-RST-08,Gulab jamun,74.0,Dessert
+SYN-ITM-08-07,SYN-RST-08,Tandoori roti,35.0,Side
+SYN-ITM-09-01,SYN-RST-09,Gujarati thali,249.0,Main
+SYN-ITM-09-02,SYN-RST-09,Dal dhokli,179.0,Main
+SYN-ITM-09-03,SYN-RST-09,Sev tameta with rotli,199.0,Main
+SYN-ITM-09-04,SYN-RST-09,Khaman dhokla,89.0,Side
+SYN-ITM-09-05,SYN-RST-09,Masala chaas,55.0,Drink
+SYN-ITM-09-06,SYN-RST-09,Shrikhand,109.0,Dessert
+SYN-ITM-09-07,SYN-RST-09,Methi thepla,35.0,Side
+SYN-ITM-10-01,SYN-RST-10,Vegetable hakka noodles,169.0,Main
+SYN-ITM-10-02,SYN-RST-10,Schezwan fried rice,179.0,Main
+SYN-ITM-10-03,SYN-RST-10,Gobi Manchurian bowl,199.0,Main
+SYN-ITM-10-04,SYN-RST-10,Steamed vegetable momos,99.0,Side
+SYN-ITM-10-05,SYN-RST-10,Ginger lime cooler,59.0,Drink
+SYN-ITM-10-06,SYN-RST-10,Honey noodles,79.0,Dessert
+SYN-ITM-10-07,SYN-RST-10,Papad,29.0,Side
+SYN-ITM-11-01,SYN-RST-11,Chole bhature,164.0,Main
+SYN-ITM-11-02,SYN-RST-11,Paneer tikka with naan,274.0,Main
+SYN-ITM-11-03,SYN-RST-11,Rajma chawal,184.0,Main
+SYN-ITM-11-04,SYN-RST-11,Hara bhara kebab,114.0,Side
+SYN-ITM-11-05,SYN-RST-11,Sweet lassi,74.0,Drink
+SYN-ITM-11-06,SYN-RST-11,Gulab jamun,64.0,Dessert
+SYN-ITM-11-07,SYN-RST-11,Tandoori roti,35.0,Side
+SYN-ITM-12-01,SYN-RST-12,Chicken dum biryani,279.0,Main
+SYN-ITM-12-02,SYN-RST-12,Vegetable dum biryani,199.0,Main
+SYN-ITM-12-03,SYN-RST-12,Chicken tikka roll,179.0,Main
+SYN-ITM-12-04,SYN-RST-12,Paneer seekh kebab,149.0,Side
+SYN-ITM-12-05,SYN-RST-12,Nimbu soda,59.0,Drink
+SYN-ITM-12-06,SYN-RST-12,Phirni,89.0,Dessert
+SYN-ITM-12-07,SYN-RST-12,Boondi raita,39.0,Side
+SYN-ITM-13-01,SYN-RST-13,Misal pav,144.0,Main
+SYN-ITM-13-02,SYN-RST-13,Pithla bhakri plate,174.0,Main
+SYN-ITM-13-03,SYN-RST-13,Bharli vangi thali,234.0,Main
+SYN-ITM-13-04,SYN-RST-13,Kothimbir vadi,84.0,Side
+SYN-ITM-13-05,SYN-RST-13,Kokum sherbet,64.0,Drink
+SYN-ITM-13-06,SYN-RST-13,Puran poli,100.0,Dessert
+SYN-ITM-13-07,SYN-RST-13,Batata vada,39.0,Side
+SYN-ITM-14-01,SYN-RST-14,Masala dosa,149.0,Main
+SYN-ITM-14-02,SYN-RST-14,Mini tiffin,199.0,Main
+SYN-ITM-14-03,SYN-RST-14,Bisibele bath,169.0,Main
+SYN-ITM-14-04,SYN-RST-14,Medu vada,79.0,Side
+SYN-ITM-14-05,SYN-RST-14,Filter coffee,69.0,Drink
+SYN-ITM-14-06,SYN-RST-14,Kesari bath,89.0,Dessert
+SYN-ITM-14-07,SYN-RST-14,Idli,35.0,Side
+SYN-ITM-15-01,SYN-RST-15,Masala dosa,129.0,Main
+SYN-ITM-15-02,SYN-RST-15,Mini tiffin,179.0,Main
+SYN-ITM-15-03,SYN-RST-15,Bisibele bath,149.0,Main
+SYN-ITM-15-04,SYN-RST-15,Medu vada,59.0,Side
+SYN-ITM-15-05,SYN-RST-15,Filter coffee,49.0,Drink
+SYN-ITM-15-06,SYN-RST-15,Kesari bath,69.0,Dessert
+SYN-ITM-15-07,SYN-RST-15,Idli,35.0,Side
+SYN-ITM-16-01,SYN-RST-16,Chicken dum biryani,274.0,Main
+SYN-ITM-16-02,SYN-RST-16,Vegetable dum biryani,194.0,Main
+SYN-ITM-16-03,SYN-RST-16,Chicken tikka roll,174.0,Main
+SYN-ITM-16-04,SYN-RST-16,Paneer seekh kebab,144.0,Side
+SYN-ITM-16-05,SYN-RST-16,Nimbu soda,54.0,Drink
+SYN-ITM-16-06,SYN-RST-16,Phirni,84.0,Dessert
+SYN-ITM-16-07,SYN-RST-16,Boondi raita,39.0,Side
+SYN-ITM-17-01,SYN-RST-17,Vegetable hakka noodles,179.0,Main
+SYN-ITM-17-02,SYN-RST-17,Schezwan fried rice,189.0,Main
+SYN-ITM-17-03,SYN-RST-17,Gobi Manchurian bowl,209.0,Main
+SYN-ITM-17-04,SYN-RST-17,Steamed vegetable momos,109.0,Side
+SYN-ITM-17-05,SYN-RST-17,Ginger lime cooler,69.0,Drink
+SYN-ITM-17-06,SYN-RST-17,Honey noodles,89.0,Dessert
+SYN-ITM-17-07,SYN-RST-17,Papad,29.0,Side
+SYN-ITM-18-01,SYN-RST-18,Masala dosa,144.0,Main
+SYN-ITM-18-02,SYN-RST-18,Mini tiffin,194.0,Main
+SYN-ITM-18-03,SYN-RST-18,Bisibele bath,164.0,Main
+SYN-ITM-18-04,SYN-RST-18,Medu vada,74.0,Side
+SYN-ITM-18-05,SYN-RST-18,Filter coffee,64.0,Drink
+SYN-ITM-18-06,SYN-RST-18,Kesari bath,84.0,Dessert
+SYN-ITM-18-07,SYN-RST-18,Idli,35.0,Side
+SYN-ITM-19-01,SYN-RST-19,Chole bhature,179.0,Main
+SYN-ITM-19-02,SYN-RST-19,Paneer tikka with naan,289.0,Main
+SYN-ITM-19-03,SYN-RST-19,Rajma chawal,199.0,Main
+SYN-ITM-19-04,SYN-RST-19,Hara bhara kebab,129.0,Side
+SYN-ITM-19-05,SYN-RST-19,Sweet lassi,89.0,Drink
+SYN-ITM-19-06,SYN-RST-19,Gulab jamun,79.0,Dessert
+SYN-ITM-19-07,SYN-RST-19,Tandoori roti,35.0,Side
+SYN-ITM-20-01,SYN-RST-20,Misal pav,129.0,Main
+SYN-ITM-20-02,SYN-RST-20,Pithla bhakri plate,159.0,Main
+SYN-ITM-20-03,SYN-RST-20,Bharli vangi thali,219.0,Main
+SYN-ITM-20-04,SYN-RST-20,Kothimbir vadi,69.0,Side
+SYN-ITM-20-05,SYN-RST-20,Kokum sherbet,49.0,Drink
+SYN-ITM-20-06,SYN-RST-20,Puran poli,85.0,Dessert
+SYN-ITM-20-07,SYN-RST-20,Batata vada,39.0,Side

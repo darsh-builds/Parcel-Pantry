@@ -1,0 +1,85 @@
+{
+  "orders_by_month": {
+    "2025-01": 1240,
+    "2025-02": 1135,
+    "2025-03": 1460,
+    "2025-04": 1330,
+    "2025-05": 1510,
+    "2025-06": 1380,
+    "2025-07": 1180,
+    "2025-08": 1495,
+    "2025-09": 1420,
+    "2025-10": 1790,
+    "2025-11": 1530,
+    "2025-12": 1675,
+    "2026-01": 1580
+  },
+  "initial": {
+    "order_count": 17145,
+    "line_item_count": 32859,
+    "status_counts": {
+      "delivered": 15945,
+      "cancelled": 1200
+    },
+    "payment_counts": {
+      "cash": 2323,
+      "card": 2721,
+      "UPI": 11090,
+      "wallet": 1011
+    },
+    "sum_total_amount": 6390910.0,
+    "delivered_order_value": 5939893.0,
+    "cancelled_placed_value": 451017.0,
+    "pending_placed_value": 0,
+    "sum_tip": 80405.0
+  },
+  "refresh_only": {
+    "order_count": 1580,
+    "line_item_count": 3002,
+    "status_counts": {
+      "delivered": 1412,
+      "cancelled": 90,
+      "en route": 37,
+      "preparing": 41
+    },
+    "payment_counts": {
+      "cash": 225,
+      "UPI": 970,
+      "card": 294,
+      "wallet": 91
+    },
+    "sum_total_amount": 585246.0,
+    "delivered_order_value": 521587.0,
+    "cancelled_placed_value": 33828.0,
+    "pending_placed_value": 29831.0,
+    "sum_tip": 6765.0
+  },
+  "after_refresh": {
+    "order_count": 18725,
+    "line_item_count": 35861,
+    "status_counts": {
+      "delivered": 17357,
+      "cancelled": 1290,
+      "en route": 37,
+      "preparing": 41
+    },
+    "payment_counts": {
+      "cash": 2548,
+      "card": 3015,
+      "UPI": 12060,
+      "wallet": 1102
+    },
+    "sum_total_amount": 6976156.0,
+    "delivered_order_value": 6461480.0,
+    "cancelled_placed_value": 484845.0,
+    "pending_placed_value": 29831.0,
+    "sum_tip": 87170.0
+  },
+  "dimension_counts": {
+    "customers": 320,
+    "delivery_agents": 48,
+    "locations": 12,
+    "menu_items": 140,
+    "restaurants": 20
+  }
+}
