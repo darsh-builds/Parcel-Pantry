@@ -1,0 +1,1929 @@
+{
+  "datasets": [
+    {
+      "name": "3603033d",
+      "displayName": "Total Orders",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT total_orders\n",
+        "FROM gold_orders;"
+      ]
+    },
+    {
+      "name": "fe06f813",
+      "displayName": "Placed Order Value",
+      "queryLines": [
+        "USE CATALOG `projects`;\r\n",
+        "USE SCHEMA `parcel_pantry_schema`;\r\n",
+        "\r\n",
+        "SELECT total_order_value AS placed_order_value\r\n",
+        "FROM gold_orders;"
+      ]
+    },
+    {
+      "name": "6ff77949",
+      "displayName": "Delivered Order Value",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    delivered_order_value\n",
+        "FROM gold_orders;"
+      ]
+    },
+    {
+      "name": "0b10626e",
+      "displayName": "Cancellation Rate",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT cancellation_rate\n",
+        "FROM gold_orders;"
+      ]
+    },
+    {
+      "name": "aae34dd3",
+      "displayName": "Monthly Orders",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    MAKE_DATE(year, month, 1) AS order_month,\n",
+        "    total_orders\n",
+        "FROM gold_monthly_orders\n",
+        "ORDER BY\n",
+        "    order_month;"
+      ]
+    },
+    {
+      "name": "caf5915b",
+      "displayName": "Orders by Status",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    order_status,\n",
+        "    total_orders\n",
+        "FROM gold_orders_by_order_status\n",
+        "ORDER BY total_orders DESC;"
+      ]
+    },
+    {
+      "name": "9b44a753",
+      "displayName": "Monthly Order Value",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    MAKE_DATE(year, month, 1) AS order_month,\n",
+        "    delivered_order_value,\n",
+        "    total_order_value AS placed_order_value\n",
+        "FROM gold_monthly_orders\n",
+        "ORDER BY order_month;"
+      ]
+    },
+    {
+      "name": "dde2b39f",
+      "displayName": "Orders by Payment Method",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    payment_method,\n",
+        "    total_orders\n",
+        "FROM gold_orders_by_payment_method\n",
+        "ORDER BY total_orders DESC;"
+      ]
+    },
+    {
+      "name": "d6c0bcf3",
+      "displayName": "Order Counts by Payment Method and Status",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    payment_method,\n",
+        "    order_status,\n",
+        "    total_orders\n",
+        "FROM gold_orders_by_payment_method_and_status;"
+      ]
+    },
+    {
+      "name": "75350d6e",
+      "displayName": "Delivered Order Value by Payment Method",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    payment_method,\n",
+        "    delivered_order_value\n",
+        "FROM gold_orders_by_payment_method\n",
+        "ORDER BY delivered_order_value DESC;"
+      ]
+    },
+    {
+      "name": "37c38efc",
+      "displayName": "Registered Customers",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    total_registered_customers\n",
+        "FROM gold_customers_summary;"
+      ]
+    },
+    {
+      "name": "e1a054b4",
+      "displayName": "Repeat Order Rate",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    repeat_order_rate\n",
+        "FROM gold_customers_summary;"
+      ]
+    },
+    {
+      "name": "df1c31ce",
+      "displayName": "Orders by Delivery Area",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    CONCAT(area, \", \", city, \", \", state) AS delivery_location,\n",
+        "    total_orders_placed\n",
+        "FROM gold_orders_by_location\n",
+        "ORDER BY total_orders_placed DESC;"
+      ]
+    },
+    {
+      "name": "881a0d5c",
+      "displayName": "Cancellation Rate by Delivery Area",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "    CONCAT(area, \", \", city, \", \", state) AS delivery_location,\n",
+        "    cancellation_rate_pct\n",
+        "FROM gold_orders_by_location\n",
+        "ORDER BY cancellation_rate_pct DESC;"
+      ]
+    },
+    {
+      "name": "e04f6e6a",
+      "displayName": "Registered Customers by Area",
+      "queryLines": [
+        "USE CATALOG `projects`;\r\n",
+        "USE SCHEMA `parcel_pantry_schema`;\r\n",
+        "\r\n",
+        "SELECT \r\n",
+        "    CONCAT(area, ', ', city, ', ', state) AS customer_location,\r\n",
+        "    registered_customers\r\n",
+        "FROM gold_customers_by_location\r\n",
+        "ORDER BY registered_customers DESC;"
+      ]
+    },
+    {
+      "name": "54205ca3",
+      "displayName": "Monthly Customer Signups and Change",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT\n",
+        "  MAKE_DATE(signup_year, signup_month, 1) AS signup_date,\n",
+        "  monthly_signup_count,\n",
+        "  signup_count_change,\n",
+        "  CASE\n",
+        "    WHEN monthly_growth_rate < 0\n",
+        "      THEN 'Negative'\n",
+        "    ELSE 'Non-Negative'\n",
+        "  END AS growth_direction\n",
+        "FROM gold_monthly_customers\n",
+        "ORDER BY signup_date;"
+      ]
+    },
+    {
+      "name": "d21d7b33",
+      "displayName": "Restaurant Performance",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT  \n",
+        "    restaurant_name,\n",
+        "    total_orders_placed,\n",
+        "    cancelled_orders_pct,\n",
+        "    most_ordered_item,\n",
+        "    most_ordered_item_order_count,\n",
+        "    least_ordered_item,\n",
+        "    least_ordered_item_order_count\n",
+        "FROM gold_restaurant_performance\n",
+        "ORDER BY total_orders_placed DESC;"
+      ]
+    },
+    {
+      "name": "6c7dfa2b",
+      "displayName": "Delivery Agent Rating Distribution",
+      "queryLines": [
+        "USE CATALOG `projects`;\n",
+        "USE SCHEMA `parcel_pantry_schema`;\n",
+        "\n",
+        "SELECT  \n",
+        "    rating_4_to_5_agent_count,\n",
+        "    rating_3_to_4_agent_count,\n",
+        "    rating_2_to_3_agent_count,\n",
+        "    rating_0_to_2_agent_count,\n",
+        "    unrated_agent_count\n",
+        "FROM gold_delivery_agents;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "ae4a7900",
+      "displayName": "Orders & Sales",
+      "layout": [
+        {
+          "widget": {
+            "name": "932ef9c7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3603033d",
+                  "fields": [
+                    {
+                      "name": "total_orders",
+                      "expression": "`total_orders`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "Total Orders",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "total_orders",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    },
+                    "hideGroupSeparator": false
+                  },
+                  "rowNumber": 1
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "25817d7c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "aae34dd3",
+                  "fields": [
+                    {
+                      "name": "order_month",
+                      "expression": "`order_month`"
+                    },
+                    {
+                      "name": "sum(total_orders)",
+                      "expression": "SUM(`total_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Monthly Orders",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "marker": {
+                  "shape": "circle"
+                },
+                "layout": "layer"
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "order_month",
+                  "axis": {
+                    "title": "Order Month",
+                    "hideLabels": false,
+                    "hideTitle": false,
+                    "hideGrid": true
+                  },
+                  "displayName": "Order Month",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_orders)",
+                  "axis": {
+                    "title": "Total Orders",
+                    "hideGrid": false,
+                    "hideLabels": false
+                  },
+                  "displayName": "total_orders",
+                  "scale": {
+                    "type": "quantitative",
+                    "reverse": false
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "0f1c5f14",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6ff77949",
+                  "fields": [
+                    {
+                      "name": "delivered_order_value",
+                      "expression": "`delivered_order_value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Delivered Order Value",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "delivered_order_value",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "INR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "6109e621",
+            "queries": [
+              {
+                "name": "combo_primary_1",
+                "query": {
+                  "datasetName": "9b44a753",
+                  "fields": [
+                    {
+                      "name": "order_month",
+                      "expression": "`order_month`"
+                    },
+                    {
+                      "name": "placed_order_value",
+                      "expression": "`placed_order_value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              },
+              {
+                "name": "combo_primary_2",
+                "query": {
+                  "datasetName": "9b44a753",
+                  "fields": [
+                    {
+                      "name": "order_month",
+                      "expression": "`order_month`"
+                    },
+                    {
+                      "name": "delivered_order_value",
+                      "expression": "`delivered_order_value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "Monthly Order Value",
+                  "fields": []
+                },
+                "description": {
+                  "value": "Placed order value includes all order statuses. Delivered order value includes delivered orders only.",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "combo",
+              "encodings": {
+                "x": {
+                  "fieldName": "order_month",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "layers": [
+                    {
+                      "visual": "line",
+                      "encodings": {
+                        "value": {
+                          "fields": [
+                            {
+                              "fieldName": "placed_order_value",
+                              "displayName": "Placed Order Value"
+                            }
+                          ]
+                        },
+                        "color": {
+                          "legend": {
+                            "hideTitle": true,
+                            "position": "bottom",
+                            "hide": false
+                          }
+                        },
+                        "label": {
+                          "show": false
+                        }
+                      },
+                      "queryName": "combo_primary_1"
+                    },
+                    {
+                      "visual": "line",
+                      "encodings": {
+                        "value": {
+                          "fields": [
+                            {
+                              "fieldName": "delivered_order_value",
+                              "displayName": "Delivered Order Value"
+                            }
+                          ]
+                        },
+                        "color": {
+                          "legend": {
+                            "position": "bottom",
+                            "title": "Sales",
+                            "hideTitle": true
+                          }
+                        },
+                        "label": {
+                          "show": false
+                        }
+                      },
+                      "queryName": "combo_primary_2"
+                    }
+                  ],
+                  "axis": {
+                    "hideTitle": false,
+                    "title": "Order Value",
+                    "hideGrid": false
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "INR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "0f855303",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0b10626e",
+                  "fields": [
+                    {
+                      "name": "cancellation_rate",
+                      "expression": "`cancellation_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "Cancellation Rate",
+                  "fields": []
+                },
+                "description": {
+                  "value": "Cancelled orders as a share of all orders placed.",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "cancellation_rate",
+                  "rowNumber": 1,
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }}%"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "2c6d31eb",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "caf5915b",
+                  "fields": [
+                    {
+                      "name": "order_status",
+                      "expression": "`order_status`"
+                    },
+                    {
+                      "name": "sum(total_orders)",
+                      "expression": "SUM(`total_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Orders by Status",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_orders)",
+                  "axis": {
+                    "title": "Number of Orders"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "displayName": "total_orders",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "order_status",
+                  "axis": {
+                    "title": "Order Status"
+                  },
+                  "displayName": "Order Status",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "order_status",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "cancelled",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      },
+                      {
+                        "value": "delivered",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "en route",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 5
+                        }
+                      },
+                      {
+                        "value": "preparing",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 4,
+            "width": 5,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "3150878b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "dde2b39f",
+                  "fields": [
+                    {
+                      "name": "sum(total_orders)",
+                      "expression": "SUM(`total_orders`)"
+                    },
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Orders by Payment Method",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_orders)",
+                  "axis": {
+                    "title": "Number of Orders"
+                  },
+                  "displayName": "total_orders",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "payment_method",
+                  "axis": {
+                    "title": "Payment Method"
+                  },
+                  "displayName": "Payment Method",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 12,
+            "width": 5,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "3258d995",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "75350d6e",
+                  "fields": [
+                    {
+                      "name": "sum(delivered_order_value)",
+                      "expression": "SUM(`delivered_order_value`)"
+                    },
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Delivered Order Value by Payment Method",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(delivered_order_value)",
+                  "axis": {
+                    "title": "Sales Amount"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "INR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    }
+                  },
+                  "displayName": "delivered_order_value",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "payment_method",
+                  "axis": {
+                    "title": "Payment Method"
+                  },
+                  "displayName": "Payment Method",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 20,
+            "width": 5,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "97d51c5c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d6c0bcf3",
+                  "fields": [
+                    {
+                      "name": "order_status",
+                      "expression": "`order_status`"
+                    },
+                    {
+                      "name": "sum(total_orders)",
+                      "expression": "SUM(`total_orders`)"
+                    },
+                    {
+                      "name": "payment_method",
+                      "expression": "`payment_method`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Order Status Mix by Payment Method",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_orders)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "displayName": "Number of Orders",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "payment_method",
+                  "displayName": "Payment Method",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "order_status",
+                  "displayName": "Order Status",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "cancelled",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      },
+                      {
+                        "value": "delivered",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "en route",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 5
+                        }
+                      },
+                      {
+                        "value": "preparing",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "b400a758",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fe06f813",
+                  "fields": [
+                    {
+                      "name": "sum(placed_order_value)",
+                      "expression": "SUM(`placed_order_value`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Placed Order Value",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(placed_order_value)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "INR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "e3c31df0",
+      "displayName": "Customers & Delivery Areas",
+      "layout": [
+        {
+          "widget": {
+            "name": "4a2c7d08",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "37c38efc",
+                  "fields": [
+                    {
+                      "name": "total_registered_customers",
+                      "expression": "`total_registered_customers`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Registered Customers",
+                  "fields": []
+                }
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "total_registered_customers",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  },
+                  "rowNumber": 1
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "ed016c30",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e1a054b4",
+                  "fields": [
+                    {
+                      "name": "repeat_order_rate",
+                      "expression": "`repeat_order_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "Repeat Order Rate",
+                  "fields": []
+                },
+                "description": {
+                  "value": "Share of customers who placed at least one order and placed two or more in total.",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "repeat_order_rate",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  },
+                  "rowNumber": 1,
+                  "formatTemplate": "{{ @formatted }}%"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "ac496d62",
+            "queries": [
+              {
+                "name": "combo_primary_1",
+                "query": {
+                  "datasetName": "54205ca3",
+                  "fields": [
+                    {
+                      "name": "signup_date",
+                      "expression": "`signup_date`"
+                    },
+                    {
+                      "name": "monthly_signup_count",
+                      "expression": "`monthly_signup_count`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              },
+              {
+                "name": "combo_primary_2",
+                "query": {
+                  "datasetName": "54205ca3",
+                  "fields": [
+                    {
+                      "name": "signup_date",
+                      "expression": "`signup_date`"
+                    },
+                    {
+                      "name": "signup_count_change",
+                      "expression": "`signup_count_change`"
+                    },
+                    {
+                      "name": "growth_direction",
+                      "expression": "`growth_direction`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "Monthly Customer Signups & Month-over-Month Change",
+                  "fields": []
+                },
+                "description": {
+                  "value": "The line shows new signups each month. The bars show how many more or fewer people signed up compared with the previous month.",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "combo",
+              "encodings": {
+                "x": {
+                  "fieldName": "signup_date",
+                  "displayName": "SignUp Month",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "layers": [
+                    {
+                      "visual": "line",
+                      "encodings": {
+                        "value": {
+                          "fields": [
+                            {
+                              "fieldName": "monthly_signup_count",
+                              "displayName": "Customer SignUps"
+                            }
+                          ]
+                        },
+                        "label": {
+                          "show": false
+                        }
+                      },
+                      "queryName": "combo_primary_1"
+                    },
+                    {
+                      "visual": "bar",
+                      "encodings": {
+                        "value": {
+                          "fieldName": "signup_count_change",
+                          "displayName": "Customer SignUp Change"
+                        },
+                        "color": {
+                          "fieldName": "growth_direction",
+                          "legend": {
+                            "hideTitle": false
+                          },
+                          "displayName": "Monthly SignUp Count Change",
+                          "scale": {
+                            "type": "categorical",
+                            "mappings": [
+                              {
+                                "value": "Negative",
+                                "color": {
+                                  "themeColorType": "visualizationColors",
+                                  "position": 6
+                                }
+                              },
+                              {
+                                "value": null,
+                                "color": {
+                                  "themeColorType": "visualizationColors",
+                                  "position": 9
+                                }
+                              },
+                              {
+                                "value": "Non-Negative",
+                                "color": {
+                                  "themeColorType": "visualizationColors",
+                                  "position": 3
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "label": {
+                          "show": true
+                        }
+                      },
+                      "mark": {
+                        "colors": [
+                          {
+                            "themeColorType": "visualizationColors",
+                            "position": 2
+                          }
+                        ]
+                      },
+                      "queryName": "combo_primary_2"
+                    }
+                  ],
+                  "axis": {
+                    "title": "SignUps"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 12,
+            "height": 11
+          }
+        },
+        {
+          "widget": {
+            "name": "f461eab6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "df1c31ce",
+                  "fields": [
+                    {
+                      "name": "sum(total_orders_placed)",
+                      "expression": "SUM(`total_orders_placed`)"
+                    },
+                    {
+                      "name": "delivery_location",
+                      "expression": "`delivery_location`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Orders by Delivery Area",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_orders_placed)",
+                  "axis": {
+                    "title": "Number of Orders"
+                  },
+                  "displayName": "total_orders_placed",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "delivery_location",
+                  "axis": {
+                    "title": "Delivery Location"
+                  },
+                  "displayName": "Delivery Location",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 8,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "0679e3a3",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "881a0d5c",
+                  "fields": [
+                    {
+                      "name": "cancellation_rate_pct",
+                      "expression": "`cancellation_rate_pct`"
+                    },
+                    {
+                      "name": "delivery_location",
+                      "expression": "`delivery_location`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Cancellation Rate by Delivery Location",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "cancellation_rate_pct",
+                  "axis": {
+                    "title": "Cancellation Rate"
+                  },
+                  "formatTemplate": "{{ @formatted }}%",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "displayName": "Cancellation Rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "delivery_location",
+                  "axis": {
+                    "title": "Delivery Location"
+                  },
+                  "displayName": "Delivery Location",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "fbf8d093",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e04f6e6a",
+                  "fields": [
+                    {
+                      "name": "sum(registered_customers)",
+                      "expression": "SUM(`registered_customers`)"
+                    },
+                    {
+                      "name": "customer_location",
+                      "expression": "`customer_location`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "Registered Customers by Area",
+                  "fields": []
+                },
+                "description": {
+                  "value": "Area is based on customer registration, not the delivery address.",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(registered_customers)",
+                  "axis": {
+                    "title": "Number of Customers"
+                  },
+                  "displayName": "Registered Customers",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "customer_location",
+                  "displayName": "Customer Location",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "d95c8537",
+      "displayName": "Restaurants & Delivery Agents",
+      "layout": [
+        {
+          "widget": {
+            "name": "bb6af7e3",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6c7dfa2b",
+                  "fields": [
+                    {
+                      "name": "sum(rating_4_to_5_agent_count)",
+                      "expression": "SUM(`rating_4_to_5_agent_count`)"
+                    },
+                    {
+                      "name": "sum(rating_3_to_4_agent_count)",
+                      "expression": "SUM(`rating_3_to_4_agent_count`)"
+                    },
+                    {
+                      "name": "sum(rating_2_to_3_agent_count)",
+                      "expression": "SUM(`rating_2_to_3_agent_count`)"
+                    },
+                    {
+                      "name": "sum(rating_0_to_2_agent_count)",
+                      "expression": "SUM(`rating_0_to_2_agent_count`)"
+                    },
+                    {
+                      "name": "sum(unrated_agent_count)",
+                      "expression": "SUM(`unrated_agent_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "Delivery Agents by their Ratings",
+                  "fields": []
+                },
+                "description": {
+                  "value": "Agents in this snapshot, grouped by rating.",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "sum(rating_4_to_5_agent_count)",
+                      "displayName": ">4-5"
+                    },
+                    {
+                      "fieldName": "sum(rating_3_to_4_agent_count)",
+                      "displayName": ">3-4"
+                    },
+                    {
+                      "fieldName": "sum(rating_2_to_3_agent_count)",
+                      "displayName": ">2-3"
+                    },
+                    {
+                      "fieldName": "sum(rating_0_to_2_agent_count)",
+                      "displayName": "<=2"
+                    },
+                    {
+                      "fieldName": "sum(unrated_agent_count)",
+                      "displayName": "Unrated"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Number of Delivery Agents"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "2fbaf025",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d21d7b33",
+                  "fields": [
+                    {
+                      "name": "restaurant_name",
+                      "expression": "`restaurant_name`"
+                    },
+                    {
+                      "name": "total_orders_placed",
+                      "expression": "`total_orders_placed`"
+                    },
+                    {
+                      "name": "cancelled_orders_pct",
+                      "expression": "`cancelled_orders_pct`"
+                    },
+                    {
+                      "name": "most_ordered_item",
+                      "expression": "`most_ordered_item`"
+                    },
+                    {
+                      "name": "most_ordered_item_order_count",
+                      "expression": "`most_ordered_item_order_count`"
+                    },
+                    {
+                      "name": "least_ordered_item",
+                      "expression": "`least_ordered_item`"
+                    },
+                    {
+                      "name": "least_ordered_item_order_count",
+                      "expression": "`least_ordered_item_order_count`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "Restaurant Performance",
+                  "fields": []
+                },
+                "description": {
+                  "value": "Dish rankings count non-cancelled orders containing each dish, not units sold. Least-ordered dishes may have zero orders.",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "rowsPerPage": 25,
+              "displayRowNumbers": true,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "restaurant_name",
+                    "useForSearch": false,
+                    "displayName": "Restaurant Name",
+                    "actions": {
+                      "hover": {
+                        "type": "tooltip",
+                        "tooltipTemplate": "{{ @ }}"
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "total_orders_placed",
+                    "useForSearch": false,
+                    "format": {
+                      "type": "numeral.js",
+                      "format": "0"
+                    },
+                    "displayName": "Orders Placed",
+                    "actions": {
+                      "hover": {
+                        "type": "tooltip",
+                        "tooltipTemplate": "{{ @ }}"
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "cancelled_orders_pct",
+                    "useForSearch": false,
+                    "displayName": "Cancellation Rate",
+                    "formatTemplate": "{{ @formatted }}%",
+                    "style": {
+                      "type": "basic",
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "10"
+                            },
+                            "operator": ">="
+                          },
+                          "foreground": "#E92828"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "5"
+                            },
+                            "operator": "<="
+                          },
+                          "foreground": "#3BD973"
+                        }
+                      ]
+                    },
+                    "actions": {
+                      "hover": {
+                        "type": "tooltip",
+                        "tooltipTemplate": "{{ @ }}"
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "most_ordered_item",
+                    "useForSearch": false,
+                    "displayName": "Most-Ordered Dish",
+                    "style": {
+                      "type": "basic"
+                    },
+                    "actions": {
+                      "hover": {
+                        "type": "tooltip",
+                        "tooltipTemplate": "{{ @ }}"
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "most_ordered_item_order_count",
+                    "displayName": "Most-Ordered Dish Count"
+                  },
+                  {
+                    "fieldName": "least_ordered_item",
+                    "displayName": "Least-Ordered Dish"
+                  },
+                  {
+                    "fieldName": "least_ordered_item_order_count",
+                    "displayName": "Least-Ordered Dish Count"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 9
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#FAFAFB",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#11171C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#077A9D",
+        "#FFAB00",
+        "#00A972",
+        "#FF3621",
+        "#8BCAE7",
+        "#AB4057",
+        "#99DDB4",
+        "#FCA4A1",
+        "#919191",
+        "#BF7080"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "fontFamily": "Montserrat",
+      "textBoxVerticalAlign": "VERTICAL_ALIGN_TOP",
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Montserrat"
+        }
+      },
+      "gridLineColor": {
+        "dark": "#8B8B8B"
+      },
+      "axisLineColor": {
+        "dark": "#FFFFFF"
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
