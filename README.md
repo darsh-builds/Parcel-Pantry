@@ -1,5 +1,18 @@
-# Parcel-Pantry
-A databricks pipeline for tracking restaurant sales, popular menu items, and cancellations.
+# Parcel Pantry
+
+Parcel Pantry is a Databricks project for tracking food delivery orders, sales, popular dishes, and cancellations. The project uses fictional order, customer, and restaurant data I created to test the pipeline and demonstrate the dashboard.
+
+## Dashboard Preview
+
+The Orders & Sales page shows total orders, placed and delivered order value, and the cancellation rate. It also shows how order volume changes month to month and how orders break down by status.
+
+![Parcel Pantry dashboard showing 6,603 orders, monthly order trends, and orders by status](docs/images/dashboard-overview.png)
+
+## Architecture
+
+- **Bronze:** Ingests monthly order JSON files and reference CSVs.
+- **Silver:** Cleans the records and separates orders from their line items.
+- **Gold:** Builds reporting views for the dashboard’s three pages: Orders & Sales, Customers & Delivery Areas, and Restaurants & Delivery Agents.
 
 ### Incremental pipeline test
 
