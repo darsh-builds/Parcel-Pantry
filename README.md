@@ -58,4 +58,4 @@ flowchart LR
 - [Silver](Parcel_Pantry_PL/transformations/silver_layer/) cleans identifiers, normalizes payment methods and statuses, parses timestamps and separates orders from their individual items.
 - [Gold](Parcel_Pantry_PL/transformations/gold_layer/) supplies the [dashboard](dashboards/parcel_pantry.lvdash.json) with order trends, customer activity, delivery area metrics, dish rankings and agent rating bands. A [two-task Lakeflow job](docs/runbook.md#4-refresh-both-tasks-together) refreshes the dashboard after the pipeline succeeds.
 
-**Version 1 is append-only.** Each new file must contain new order IDs. The pipeline does not merge status changes, process deletions or deduplicate IDs across files.
+> **Version 1 is append-only.** Each new file must contain new order IDs. The pipeline does not merge status changes, process deletions or deduplicate IDs across files.
