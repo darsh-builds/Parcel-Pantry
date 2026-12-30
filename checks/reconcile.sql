@@ -2,6 +2,7 @@
 -- Use 'initial' for the 2025 load. Use 'after_refresh' for both subsequent runs.
 WITH run AS (
     SELECT 'initial' AS stage
+    -- SELECT 'after_refresh' AS stage
 ),
 -- Compare each month separately so offsetting changes cannot hide in a grand total.
 expected_months(yr, mo, orders) AS (
