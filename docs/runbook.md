@@ -39,7 +39,7 @@ Keep [January 2026](../dataset/refresh_only/orders_2026_01.json) outside the inp
 
 Copy [orders_2026_01.json](../dataset/refresh_only/orders_2026_01.json) into the same volume’s `orders/` folder. Run a normal update on the existing pipeline. Leave full refresh off to preserve its state. Refresh the dashboard after the pipeline succeeds.
 
-In [reconcile.sql](../checks/reconcile.sql), change the first `SELECT` to `SELECT 'after_refresh' AS stage` and rerun the query. Repeat the normal update once with no new files and run the same query again. Both runs should pass all 14 checks.
+In [reconcile.sql](../checks/reconcile.sql), comment out `SELECT 'initial' AS stage`, uncomment `SELECT 'after_refresh' AS stage`, and rerun the query. Repeat the normal update once with no new files and run the same query again. Both runs should pass all 14 checks.
 
 | Check | Baseline | With January | No new files |
 | --- | ---: | ---: | ---: |
