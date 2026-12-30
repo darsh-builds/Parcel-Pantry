@@ -34,25 +34,8 @@ The [script](checks/verify_sample.py) compares the input files with the [referen
 
 ## Medallion architecture
 
-```mermaid
-flowchart LR
-    subgraph Bronze
-        B1["Order stream"]
-        B2["5 CSV lookups"]
-    end
-    subgraph Silver
-        S1["Orders"]
-        S2["Line items"]
-        S3["5 dimensions"]
-    end
-    B1 --> S1
-    S1 -->|EXPLODE| S2
-    B2 --> S3
-    S1 --> G["11 Gold views"]
-    S2 --> G
-    S3 --> G
-    G --> D["3 dashboard pages"]
-```
+![Medallion architecture](./docs/images/medallion_architecture-light.svg#gh-light-mode-only)
+![Medallion architecture](./docs/images/medallion_architecture-dark.svg#gh-dark-mode-only)
 
 - [Bronze](Parcel_Pantry_PL/transformations/bronze_layer/) reads monthly JSON files from a Unity Catalog volume with `STREAM READ_FILES`. Five materialized views load the reference CSVs. Each record carries its source filename and ingestion time.
 - [Silver](Parcel_Pantry_PL/transformations/silver_layer/) cleans identifiers, normalizes payment methods and statuses, parses timestamps and separates orders from their individual items.
