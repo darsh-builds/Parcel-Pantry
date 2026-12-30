@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8b949e" />
+    </marker>
+    <style>
+      .subgraph-box {
+        fill: #161b22;
+        stroke: #30363d;
+        stroke-width: 1.5;
+        rx: 8;
+        ry: 8;
+      }
+      .subgraph-label {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        fill: #8b949e;
+        text-anchor: middle;
+      }
+      .node-box {
+        fill: #0d1117;
+        stroke: #818cf8;
+        stroke-width: 1.5;
+        rx: 6;
+        ry: 6;
+      }
+      .node-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        fill: #e6edf3;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .edge-path {
+        fill: none;
+        stroke: #8b949e;
+        stroke-width: 1.5;
+        marker-end: url(#arrowhead);
+      }
+      .edge-label-bg {
+        fill: #161b22;
+        stroke: #30363d;
+        stroke-width: 1;
+        rx: 4;
+        ry: 4;
+      }
+      .edge-label-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        fill: #c9d1d9;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+    </style>
+  </defs>
+
+  <!-- Subgraph: Bronze -->
+  <rect x="20" y="20" width="180" height="300" class="subgraph-box" />
+  <text x="110" y="44" class="subgraph-label">Bronze</text>
+
+  <!-- Subgraph: Silver -->
+  <rect x="260" y="20" width="180" height="300" class="subgraph-box" />
+  <text x="350" y="44" class="subgraph-label">Silver</text>
+
+  <!-- Bronze Nodes -->
+  <rect x="40" y="68" width="140" height="44" class="node-box" />
+  <text x="110" y="90" class="node-text">Order stream</text>
+
+  <rect x="40" y="248" width="140" height="44" class="node-box" />
+  <text x="110" y="270" class="node-text">5 CSV lookups</text>
+
+  <!-- Silver Nodes -->
+  <rect x="280" y="68" width="140" height="44" class="node-box" />
+  <text x="350" y="90" class="node-text">Orders</text>
+
+  <rect x="280" y="168" width="140" height="44" class="node-box" />
+  <text x="350" y="190" class="node-text">Line items</text>
+
+  <rect x="280" y="248" width="140" height="44" class="node-box" />
+  <text x="350" y="270" class="node-text">5 dimensions</text>
+
+  <!-- Gold Node -->
+  <rect x="500" y="168" width="150" height="44" class="node-box" />
+  <text x="575" y="190" class="node-text">11 Gold views</text>
+
+  <!-- Dashboard Node -->
+  <rect x="710" y="168" width="180" height="44" class="node-box" />
+  <text x="800" y="190" class="node-text">3 dashboard pages</text>
+
+  <!-- Edges -->
+  <!-- B1 -> S1 -->
+  <path d="M 180 90 L 278 90" class="edge-path" />
+
+  <!-- S1 -> S2 (EXPLODE) -->
+  <path d="M 350 112 L 350 166" class="edge-path" />
+  <rect x="318" y="129" width="64" height="20" class="edge-label-bg" />
+  <text x="350" y="139" class="edge-label-text">EXPLODE</text>
+
+  <!-- B2 -> S3 -->
+  <path d="M 180 270 L 278 270" class="edge-path" />
+
+  <!-- S1 -> G -->
+  <path d="M 420 90 C 465 90, 465 180, 498 180" class="edge-path" />
+
+  <!-- S2 -> G -->
+  <path d="M 420 190 L 498 190" class="edge-path" />
+
+  <!-- S3 -> G -->
+  <path d="M 420 270 C 465 270, 465 200, 498 200" class="edge-path" />
+
+  <!-- G -> D -->
+  <path d="M 650 190 L 708 190" class="edge-path" />
+</svg>
